@@ -14,7 +14,7 @@ const GLYPHS = {
   0: ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
   ' ': ['', '', '', '', '', '', ''],
 }
-const VOX = 0.34
+const VOX = 0.4
 
 function layout(text) {
   const cells = []
@@ -68,10 +68,10 @@ export function VoxelTitle({ text }) {
 
     cells.forEach(([x, y], j) => {
       const d = dirs[j]
-      const wave = Math.sin(t * 4 - x * 0.8) * 0.25
-      obj.position.set(x * sc + d.x * ex, (y + wave) * sc + d.y * ex, Math.sin(t * 3 + x) * 0.15 + d.z * ex)
-      const spin = ex * 0.4 + Math.sin(t * 2 + j) * 0.15
-      obj.rotation.set(spin * d.x * 3, spin * d.y * 3 + Math.sin(t * 2 + x) * 0.3, spin * d.z * 3)
+      const wave = Math.sin(t * 4 - x * 0.8)
+      obj.position.set(x * sc + d.x * ex, (y + wave * 0.15) * sc + d.y * ex, wave * 0.2 + d.z * ex)
+      const spin = ex * 1.2
+      obj.rotation.set(spin * d.x + wave * 0.35, spin * d.y, spin * d.z)
       obj.scale.setScalar(VOX * 0.9 * sc * (0.3 + 0.7 * w) * (1 + Math.pow(Math.abs(Math.sin(t * Math.PI * 2.5)), 8) * 0.25))
       obj.updateMatrix()
       mesh.current.setMatrixAt(j, obj.matrix)

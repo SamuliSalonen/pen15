@@ -45,8 +45,8 @@ function Atmosphere() {
       </Environment>
       <Stars radius={90} depth={60} count={5000} factor={5} saturation={1} fade speed={3} />
       <group ref={sparkles}>
-        <Sparkles count={250} scale={[40, 25, 40]} size={6} speed={0.8} color="#ff66ff" />
-        <Sparkles count={150} scale={[30, 20, 30]} size={4} speed={1.4} color="#66ffff" />
+        <Sparkles count={250} scale={[40, 25, 40]} size={3.5} speed={0.8} color="#ff66ff" />
+        <Sparkles count={150} scale={[30, 20, 30]} size={2.5} speed={1.4} color="#66ffff" />
       </group>
       <mesh ref={cage}>
         <icosahedronGeometry args={[42, 1]} />

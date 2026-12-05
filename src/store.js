@@ -34,8 +34,8 @@ export function stormWeight(t) {
 }
 
 // Formation float: holds a section's formation for most of the section,
-// then morphs into the next one over the section's last 30%.
-function computeFormation(y) {
+// then morphs into the next one over the window `morph` (fractions of the section).
+function computeFormation(y, [m0, m1]) {
   const secs = document.querySelectorAll('[data-formation]')
   if (!secs.length) return 0
   const c = y + innerHeight / 2
@@ -46,12 +46,12 @@ function computeFormation(y) {
     if (c < top) break
     const k = +secs[i].dataset.formation
     const next = secs[i + 1] ? +secs[i + 1].dataset.formation : k
-    f = k + smoothstep(0.7, 1, (c - top) / r.height) * (next - k)
+    f = k + smoothstep(m0, m1, (c - top) / r.height) * (next - k)
   }
   return f
 }
 
-export function startTracking() {
+export function startTracking({ morph = [0.7, 1] } = {}) {
   let lastY = scrollY
   let lastT = performance.now()
   let raf
@@ -70,7 +70,7 @@ export function startTracking() {
     S.y = y
     const max = document.documentElement.scrollHeight - innerHeight
     S.progress = max > 0 ? y / max : 0
-    S.formation = computeFormation(y)
+    S.formation = computeFormation(y, morph)
     raf = requestAnimationFrame(tick)
   }
   addEventListener('pointermove', onMove, { passive: true })

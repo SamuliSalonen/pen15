@@ -8,20 +8,25 @@ export function Finale({ mega, onStorm, onMega }) {
   const muted = useMuted()
   return (
     <section className="finale" data-formation="5">
-      <h2 className="the-end" aria-label={THE_END}>
+      <motion.h2
+        className="the-end"
+        aria-label={THE_END}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ amount: 0.5 }}
+        transition={{ staggerChildren: 0.06 }}
+      >
         {THE_END.split('').map((ch, i) => (
           <motion.span
             key={i}
-            initial={{ y: -300, rotate: -180, opacity: 0 }}
-            whileInView={{ y: 0, rotate: 0, opacity: 1 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 9, delay: i * 0.06 }}
+            variants={{ hidden: { y: -300, rotate: -180, opacity: 0 }, show: { y: 0, rotate: 0, opacity: 1 } }}
+            transition={{ type: 'spring', stiffness: 200, damping: 9 }}
             style={{ animationDelay: `${i * 0.1}s` }}
           >
             {ch === ' ' ? ' ' : ch}
           </motion.span>
         ))}
-      </h2>
+      </motion.h2>
       <p className="finale-text">
         You have seen all {mega ? '150' : '15'} pens. You may now leave. Or don't. The pens can't stop you. (They can't do
         anything. They're pens.)
@@ -45,6 +50,9 @@ export function Finale({ mega, onStorm, onMega }) {
         >
           ⬆ BACK TO TOP AT MAXIMUM VELOCITY ⬆
         </motion.button>
+        <motion.a className="btn" href="/modern/" whileHover={{ scale: 1.1, rotate: 2 }} whileTap={{ scale: 0.8 }}>
+          🚀 ENTER THE YEAR 3000 🚀
+        </motion.a>
       </div>
 
       <div className="tape" aria-hidden="true">

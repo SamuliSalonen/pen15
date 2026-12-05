@@ -4,15 +4,19 @@ import { S } from '../store.js'
 
 const TRAIL = 16
 const STARS = ['★', '✦', '✎', '✧', '♥', '15']
+const FINE_POINTER = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches
 
-// A pencil cursor with a 1998-grade sparkle trail.
+// A pencil cursor with a 1998-grade sparkle trail. Mouse only.
 export function Cursor() {
+  return FINE_POINTER ? <PencilCursor /> : null
+}
+
+function PencilCursor() {
   const pen = useRef()
   const label = useRef()
   const dots = useRef([])
 
   useEffect(() => {
-    if (!matchMedia('(pointer: fine)').matches) return
     document.body.classList.add('custom-cursor')
     const hist = Array.from({ length: TRAIL * 2 + 2 }, () => [-100, -100])
     let x = -100

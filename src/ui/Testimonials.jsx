@@ -18,21 +18,27 @@ export function Testimonials() {
         WHAT THE PENS ARE SAYING
       </motion.h2>
       <div className="reviews">
-        {REVIEWS.map(([stars, quote, who], i) => (
-          <motion.figure
-            key={who}
-            className="review"
-            initial={{ opacity: 0, rotateY: i % 2 ? 120 : -120, rotateZ: i % 2 ? 30 : -30, x: i % 2 ? 400 : -400, scale: 0.3 }}
-            whileInView={{ opacity: 1, rotateY: 0, rotateZ: i % 2 ? 2 : -2, x: 0, scale: 1 }}
-            whileHover={{ scale: 1.08, rotateZ: i % 2 ? -4 : 4, transition: { type: 'spring', stiffness: 400, damping: 6 } }}
-            viewport={{ amount: 0.4 }}
-            transition={{ type: 'spring', stiffness: 90, damping: 12 }}
-          >
-            <div className="stars">{'★'.repeat(stars) + '☆'.repeat(5 - stars)}</div>
-            <blockquote>“{quote}”</blockquote>
-            <figcaption>— {who}</figcaption>
-          </motion.figure>
-        ))}
+        {REVIEWS.map(([stars, quote, who], i) => {
+          const side = i % 2 ? 1 : -1
+          // The wrapper is the in-view trigger: the card itself starts off-screen.
+          return (
+            <motion.div key={who} className="review-slot" initial="hidden" whileInView="show" viewport={{ amount: 0.3 }}>
+              <motion.figure
+                className="review"
+                variants={{
+                  hidden: { opacity: 0, rotateY: side * 120, rotateZ: side * 30, x: side * 400, scale: 0.3 },
+                  show: { opacity: 1, rotateY: 0, rotateZ: side * 2, x: 0, scale: 1 },
+                }}
+                whileHover={{ scale: 1.08, rotateZ: side * -4, transition: { type: 'spring', stiffness: 400, damping: 6 } }}
+                transition={{ type: 'spring', stiffness: 90, damping: 12 }}
+              >
+                <div className="stars">{'★'.repeat(stars) + '☆'.repeat(5 - stars)}</div>
+                <blockquote>“{quote}”</blockquote>
+                <figcaption>— {who}</figcaption>
+              </motion.figure>
+            </motion.div>
+          )
+        })}
       </div>
     </section>
   )

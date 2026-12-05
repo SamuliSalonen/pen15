@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 import { hash } from '../store.js'
+import { FIFTEEN_LENGTH, segmentAt } from '../shared/fifteen.js'
 
 // Every formation places pen i of n at time t, writing into `o`:
 //   o.p     position
@@ -65,31 +66,15 @@ function tornado(i, n, t, o) {
 }
 
 // 4 — the pens spell "15"
-const STROKES = [
-  [[-5, 2.6], [-3.6, 4], [-3.6, -4]],
-  [[4.5, 4], [0.6, 4], [0.6, 0.6], [2.6, 0.9], [4, 0], [4.4, -1.8], [3.8, -3.3], [2.4, -4], [0.4, -3.6]],
-]
-const SEGS = []
-let TOTAL = 0
-for (const s of STROKES) {
-  for (let k = 0; k < s.length - 1; k++) {
-    const [ax, ay] = s[k]
-    const [bx, by] = s[k + 1]
-    const len = Math.hypot(bx - ax, by - ay)
-    SEGS.push({ ax: ax + 0.25, ay, dx: (bx - ax) / len, dy: (by - ay) / len, len, start: TOTAL })
-    TOTAL += len
-  }
-}
 function fifteen(i, n, t, o) {
-  const s = ((i + 0.5) / n) * TOTAL
-  let seg = SEGS[SEGS.length - 1]
-  for (const g of SEGS) if (s >= g.start && s < g.start + g.len) seg = g
+  const s = ((i + 0.5) / n) * FIFTEEN_LENGTH
+  const seg = segmentAt(s)
   const l = s - seg.start
   const jitter = Math.sin(t * 30 + i * 7) * 0.03
   o.p.set(seg.ax + seg.dx * l + jitter, seg.ay + seg.dy * l, Math.sin(t * 3 + i) * 0.3)
   o.d.set(seg.dx, seg.dy, 0)
   o.spin = t * 2 + i
-  o.scale = (TOTAL / n / PEN_LEN) * 0.95
+  o.scale = (FIFTEEN_LENGTH / n / PEN_LEN) * 0.95
 }
 
 // 5 — a pulsing pen-sun, on the beat (150 BPM = 2.5 Hz)
